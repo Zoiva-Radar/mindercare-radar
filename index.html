@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="img/favicon.png">
+<title>Your MinderCare radar at a glance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#002D6B;--pink:#E895C0;--magenta:#C32890;--blue:#3C6BB4;--panel:#F3F5FA;--ink:#0B2354;--lilac:#DADDF0;--purple:#8E5BD6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Manrope',Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.4;font-size:17px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wrap{max-width:760px;margin:0 auto}
+header{background:var(--navy);color:#fff;padding:22px 22px 20px;display:flex;align-items:center;gap:18px}
+header .t{flex:1}
+header h1{font-weight:600;font-size:30px;line-height:1.12}
+header h1 span{color:var(--pink)}
+header p{margin-top:6px;font-size:16px;color:#C9D3E8}
+header .logo{background:#fff;border-radius:10px;padding:8px 10px;flex:none}
+header .logo img{height:34px;display:block}
+main{padding:18px 18px 8px;display:grid;gap:14px}
+.card{background:var(--panel);border-radius:16px;padding:16px 18px}
+h2{font-size:20px;font-weight:800;color:var(--navy);margin-bottom:8px}
+.intro{display:grid;grid-template-columns:1fr 150px;gap:14px;align-items:center}
+.intro img{width:100%;display:block}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-top:10px}
+.fact{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--navy);font-size:16px}
+.fact i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-style:normal;font-size:15px;display:grid;place-items:center}
+.lights{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.light{background:#fff;border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.dot{flex:none;width:30px;height:30px;border-radius:50%;border:3px solid #B9BFCC;background:#fff}
+.dot.g{border-color:#1FB866;background:#C8F2DA;box-shadow:0 0 0 5px rgba(31,184,102,.18)}
+.wv{flex:none;width:64px}
+.dot.p{border-color:var(--purple);background:#D9C6F5;box-shadow:0 0 0 5px rgba(142,91,214,.18)}
+.light b{display:block;color:var(--navy);font-size:17px}
+.btnline{margin-top:10px;font-size:16px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+ul{list-style:none}
+li{padding-left:24px;position:relative;margin:4px 0;font-size:16px}
+.do li::before{content:"\2713";position:absolute;left:0;color:#1E8A4C;font-weight:800}
+.dont li::before{content:"\2715";position:absolute;left:0;color:var(--magenta);font-weight:800}
+.tips li::before{content:"";position:absolute;left:4px;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--magenta)}
+.contact{background:var(--navy);color:#fff}
+.contact h2{color:#fff}
+.contact .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contact b{display:block;color:var(--pink);font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.contact .big{font-size:22px;font-weight:800}
+.contact .mail{font-size:16px;font-weight:600;word-break:break-word}
+.alert{margin-top:12px;background:#fff;color:var(--navy);border-radius:10px;padding:10px 12px;font-size:15px;font-weight:600}
+.alert strong{color:var(--magenta)}
+.id{display:flex;gap:10px;align-items:center;font-weight:700;color:var(--navy)}
+.id span{flex:1;border-bottom:2px dotted #9AA3B8;height:24px}
+.ph{background:#FFF200;color:var(--navy);font-weight:600;padding:0 4px;border-radius:3px}
+footer{padding:6px 18px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:13px;color:var(--blue)}
+footer img{height:30px}
+.logos{display:flex;align-items:center;gap:14px;flex:none}.logos .pl{height:30px}.logos .zl{height:20px}
+.printonly{display:none}
+.guidebtn{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px 0 4px;padding:16px 18px;border-radius:14px;background:#C32890;color:#fff;font-weight:700;font-size:18px;text-decoration:none}
+.guidebtn:active{opacity:.85}
+html,body{overflow-x:hidden}
+img{max-width:100%}
+@media (max-width:640px){
+  body{font-size:17px}
+  header{flex-direction:column-reverse;align-items:flex-start;gap:12px;padding:18px}
+  header h1{font-size:26px}
+  main{padding:14px 12px 6px}
+  .intro{grid-template-columns:1fr} .intro img{width:60%;margin:0 auto}
+  .facts,.lights,.cols,.contact .row{grid-template-columns:1fr}
+  footer{flex-direction:column;align-items:flex-start}
+  .logos{width:100%} .logos .pl{height:auto;width:78%} .logos .zl{height:auto;width:15%}
+}
+@page{size:210mm 297mm;margin:0}
+@media print{
+  .screenonly{display:none!important}
+  body{font-size:12pt;line-height:1.32}
+  .wrap{max-width:none;width:210mm;height:297mm;overflow:hidden;display:flex;flex-direction:column}
+  header{padding:7mm 12mm 6mm} header h1{font-size:23pt} header p{font-size:12pt;margin-top:1.5mm} header .logo img{height:11mm}
+  main{padding:4mm 12mm 0;gap:3mm;flex:1}
+  .card{padding:3.5mm 5.5mm;border-radius:4mm}
+  h2{font-size:14pt;margin-bottom:1.5mm}
+  .intro{grid-template-columns:1fr 31mm}
+  .facts{margin-top:2mm;gap:1.5mm 6mm}
+  .fact,.light b,li,.btnline{font-size:12pt} .fact i{width:6mm;height:6mm;font-size:10pt}
+  li{margin:1mm 0}
+  .lights{gap:3mm} .light{padding:2.5mm 4mm} .wv{width:16mm}
+  .btnline{margin-top:2mm}
+  .cols{gap:3mm}
+  .contact .big{font-size:16pt} .contact .mail{font-size:12pt} .contact b{font-size:9.5pt}
+  .alert{font-size:11pt;margin-top:2.5mm;padding:2.5mm 3.5mm}
+  .printonly{display:flex;font-size:12pt}
+  footer{padding:3mm 12mm 5mm;font-size:9.5pt} .logos{gap:4mm} .logos .pl{height:auto;width:84mm} .logos .zl{height:3.9mm;width:auto}
+}
+</style></head><body><div class="wrap">
+
+<header>
+  <div class="t"><h1>Your <span>MinderCare</span> radar at a glance</h1><p>Once it is set up, you do not need to do anything. Just leave it plugged in.</p></div>
+  <div class="logo"><img src="img/minder_logo.png" alt="MinderCare"></div>
+</header>
+
+<main>
+  <section class="card intro">
+    <div>
+      <h2>What is it?</h2>
+      <p>A small device that senses movement in the room, from walking to breathing. It helps the MinderCare team notice changes in health over time, without you having to do anything.</p>
+      <div class="facts">
+        <div class="fact"><i>&#10005;</i>No camera</div>
+        <div class="fact"><i>&#10005;</i>No microphone</div>
+        <div class="fact"><i>&#10005;</i>Nothing to wear or charge</div>
+        <div class="fact"><i>&#10003;</i>Runs on its own</div>
+      </div>
+    </div>
+    <img src="img/hero.png" alt="The MinderCare radar on its table stand">
+  </section>
+
+  <section class="card">
+    <h2>The light and the button</h2>
+    <div class="lights">
+      <div class="light"><svg class="wv" viewBox="0 0 140 40"><path d="M4 34H136" stroke="#DADDF0" stroke-width="3"/><path d="M4 34H30C34 34 35 8 40 8S46 34 50 34H58C62 34 63 8 68 8S74 34 78 34H86C90 34 91 8 96 8S102 34 106 34H136" fill="none" stroke="#1FB866" stroke-width="6" stroke-linecap="round"/></svg><div><b>Three short green pulses</b>The radar is working.</div></div>
+      <div class="light"><svg class="wv" viewBox="0 0 140 40"><path d="M4 34H136" stroke="#DADDF0" stroke-width="3"/><path d="M4 34H24C40 34 46 8 70 8S100 34 116 34H136" fill="none" stroke="#9B4DCA" stroke-width="6" stroke-linecap="round"/></svg><div><b>One long purple glow</b>The radar is paused.</div></div>
+    </div>
+    <p class="btnline"><b>Tap</b> the button on top to check. <b>Press and hold for 3 seconds</b> to pause or resume. The rest of the time the light is off. If you forget, it turns itself back on at 7&nbsp;am.</p>
+  </section>
+
+  <section class="cols">
+    <div class="card do"><h2>Please do</h2><ul><li>Leave it plugged in</li><li>Keep the front and side vents clear</li><li>Keep it dry</li><li>Tell visitors it is there</li></ul></div>
+    <div class="card dont"><h2>Please do not</h2><ul><li>Cover it or put it on a bed or sofa</li><li>Move it without calling us</li><li>Open it</li><li>Use it outdoors</li></ul></div>
+  </section>
+
+  <section class="card tips">
+    <h2>If something is not right</h2>
+    <ul>
+      <li><b>Paused?</b> Press and hold for 3 seconds until the light grows green.</li>
+      <li><b>Power cut?</b> It starts again by itself. Orange or blue for a minute or two is normal.</li>
+      <li><b>Any other light, a new router or Wi&#8209;Fi password, or moving furniture?</b> Please call us.</li>
+    </ul>
+  </section>
+
+  <section class="card contact">
+    <h2>Contact us</h2>
+    <div class="row">
+      <div><b>MinderCare Monitoring Team</b><div class="big">020 3704 6565</div><div class="mail">imperial.mindercare@nhs.net</div></div>
+      <div><b>MinderCare Radar Team</b><div class="mail" style="margin-top:4px">Radar&#8209;team@imperial.ac.uk</div></div>
+    </div>
+    <div class="alert"><strong>Not for emergencies.</strong> The radar is not linked to emergency services. In an emergency, call 999. For health concerns, call your GP or NHS 111.</div>
+  </section>
+
+  <div class="id printonly"><span style="flex:none;border:0;height:auto">Study ID</span><span></span><span style="flex:none;border:0;height:auto;margin-left:10px">Full guide online</span><img src="qr/qr_full_guide.svg" alt="QR code for the full guide" style="flex:none;border:0;width:17mm;height:17mm;margin-left:6px"></div>
+  <a class="guidebtn screenonly" href="guide/">Read the full guide &#8594;</a>
+</main>
+
+<footer><span>More detail is in your MinderCare Radar User Guide<span class="screenonly">: <a href="guide/" style="color:inherit;font-weight:700">read it online</a></span>.</span><div class="logos"><img class="pl" src="img/partners.png" alt="UK Dementia Research Institute, Imperial College London, Imperial College Healthcare NHS Trust, LifeArc"><img class="zl" src="img/zoiva_logo.png" alt="Zoiva"></div></footer>
+</div></body></html>
