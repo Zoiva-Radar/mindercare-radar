@@ -2,7 +2,8 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="img/favicon.png">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <title>Your MinderCare radar at a glance</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -54,9 +55,13 @@ footer{padding:6px 18px 18px;display:flex;align-items:center;justify-content:spa
 footer img{height:30px}
 .logos{display:flex;align-items:center;gap:14px;flex:none}.logos .pl{height:30px}.logos .zl{height:20px}
 .printonly{display:none}
+.logos .mcl{height:30px}.lsep{width:1px;height:34px;background:#BEC9D1;flex:none}
+@media (max-width:640px){.lsep{display:none}.logos{flex-wrap:wrap}.logos .mcl{height:28px;width:auto}}
 .guidebtn{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px 0 4px;padding:16px 18px;border-radius:14px;background:#C32890;color:#fff;font-weight:700;font-size:18px;text-decoration:none}
 .guidebtn:active{opacity:.85}
+@media screen and (min-width:1000px){body{font-size:18px}.wrap{max-width:1180px}header{padding:30px 34px}header h1{font-size:40px}header p{font-size:18px}main{grid-template-columns:1fr 1fr;align-items:start;padding:24px 34px 10px;gap:20px}main>.contact,main>.guidebtn{grid-column:1/-1}main>.cols{grid-template-columns:1fr 1fr}.intro{grid-template-columns:1fr 200px}footer{padding:10px 34px 24px}}
 html,body{overflow-x:hidden}
+@media screen{body{padding-bottom:80px}}
 img{max-width:100%}
 @media (max-width:640px){
   body{font-size:17px}
@@ -147,5 +152,6 @@ img{max-width:100%}
   <a class="guidebtn screenonly" href="guide/">Read the full guide &#8594;</a>
 </main>
 
-<footer><span>More detail is in your MinderCare Radar User Guide<span class="screenonly">: <a href="guide/" style="color:inherit;font-weight:700">read it online</a></span>.</span><div class="logos"><img class="pl" src="img/partners.png" alt="UK Dementia Research Institute, Imperial College London, Imperial College Healthcare NHS Trust, LifeArc"><img class="zl" src="img/zoiva_logo.png" alt="Zoiva"></div></footer>
-</div></body></html>
+<footer><span>More detail is in your MinderCare Radar User Guide<span class="screenonly">: <a href="guide/" style="color:inherit;font-weight:700">read it online</a></span>.</span><div class="logos"><img class="mcl screenonly" src="img/minder_logo.png" alt="MinderCare"><span class="lsep screenonly"></span><img class="pl" src="img/partners.png" alt="UK Dementia Research Institute, Imperial College London, Imperial College Healthcare NHS Trust, LifeArc"><span class="lsep screenonly"></span><img class="zl" src="img/zoiva_logo.png" alt="Zoiva"></div></footer>
+</div><script src="a11y.js" defer></script>
+</body></html>
