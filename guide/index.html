@@ -117,7 +117,13 @@ html,body{overflow-x:clip}
 .mcbar .brand .sep{width:1px;height:32px;background:#BEC9D1;flex:none}
 .tocbtn{flex:none;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px 0 14px;border-radius:999px;border:0;background:var(--navy);color:#fff;font:700 16px Manrope,Arial,sans-serif;cursor:pointer}
 .tocbtn:hover{background:#0B3F8A}
-.tocbtn svg{width:22px;height:22px;flex:none}
+.burger{position:relative;width:20px;height:16px;flex:none;display:block}
+.burger i{position:absolute;left:0;width:100%;height:2.4px;border-radius:2px;background:currentColor;transition:transform .3s ease,opacity .2s ease,width .3s ease}
+.burger i:nth-child(1){top:0}.burger i:nth-child(2){top:6.8px}.burger i:nth-child(3){top:13.6px;width:65%}
+.tocbtn[aria-expanded=true] .burger i:nth-child(1){transform:translateY(6.8px) rotate(45deg)}
+.tocbtn[aria-expanded=true] .burger i:nth-child(2){opacity:0;transform:scaleX(.2)}
+.tocbtn[aria-expanded=true] .burger i:nth-child(3){width:100%;transform:translateY(-6.8px) rotate(-45deg)}
+@media (prefers-reduced-motion:reduce){.burger i{transition:none}}
 .tocbtn[aria-expanded=true]{background:var(--magenta)}
 .mca-slot{flex:none;display:inline-flex}
 .mcbar .prog{height:4px;margin:0 -20px;background:#EEF0F7}
@@ -174,7 +180,7 @@ html,body{overflow-x:clip}
 <symbol id="cross" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#C32890"/><path d="M13 13l14 14M27 13L13 27" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></symbol>
 </defs></svg>
 <header class="mcbar top screenonly"><div class="bin">
-  <div class="bar"><span class="brand"><img class="mc" src="img/minder_logo.png" alt="MinderCare"><span class="sep s1"></span><img class="pl" src="img/partners.png" alt="UK Dementia Research Institute, Imperial College London, Imperial College Healthcare NHS Trust, LifeArc"><span class="sep s2"></span><img class="zl" src="img/zoiva_logo.png" alt="Zoiva"></span><button class="tocbtn" type="button" aria-expanded="false" aria-controls="toc"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></button><span class="mca-slot"></span></div>
+  <div class="bar"><span class="brand"><img class="mc" src="img/minder_logo.png" alt="MinderCare"><span class="sep s1"></span><img class="pl" src="img/partners.png" alt="UK Dementia Research Institute, Imperial College London, Imperial College Healthcare NHS Trust, LifeArc"><span class="sep s2"></span><img class="zl" src="img/zoiva_logo.png" alt="Zoiva"></span><button class="tocbtn" type="button" aria-expanded="false" aria-controls="toc"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span><span>Contents</span></button><span class="mca-slot"></span></div>
   <div class="prog" aria-hidden="true"><span></span></div>
   <div class="toc" id="toc" hidden role="navigation" aria-label="Contents" style="--c:3"><div class="in"><div class="cols"><div class="col"><a href="#about" class="part"><span class="n">1</span>About your radar</a><ol class="subs"><li><a href="#what">What is your radar?</a></li><li><a href="#how">How does the radar work?</a></li><li><a href="#private">Made to stay out of the way</a></li><li><a href="#safe">Is the radar safe?</a></li></ol></div><div class="col"><a href="#living" class="part"><span class="n">2</span>Living with your radar</a><ol class="subs"><li><a href="#looking">Looking after your radar</a></li><li><a href="#button">The button and the light</a></li><li><a href="#tips">Simple tips</a></li></ol></div><div class="col"><a href="#faq" class="part"><span class="n">3</span>Your questions answered</a><ol class="subs"><li><a href="#q-about-the-radar">About the radar</a></li><li><a href="#q-privacy-and-safety">Privacy &amp; Safety</a></li><li><a href="#q-day-to-day-use">Day to day use</a></li><li><a href="#q-electricity-and-internet">Electricity and internet</a></li><li><a href="#q-taking-part-in-the-study">Taking part in the study</a></li></ol></div></div><div class="foot"><a href="#contact">Contact us</a><a href="../" class="ext">&#8592; One-page summary</a></div></div></div>
 </div></header>

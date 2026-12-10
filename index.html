@@ -106,7 +106,13 @@ html,body{overflow-x:clip}
 .mcbar .brand .sep{width:1px;height:32px;background:#BEC9D1;flex:none}
 .tocbtn{flex:none;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px 0 14px;border-radius:999px;border:0;background:var(--navy);color:#fff;font:700 16px Manrope,Arial,sans-serif;cursor:pointer}
 .tocbtn:hover{background:#0B3F8A}
-.tocbtn svg{width:22px;height:22px;flex:none}
+.burger{position:relative;width:20px;height:16px;flex:none;display:block}
+.burger i{position:absolute;left:0;width:100%;height:2.4px;border-radius:2px;background:currentColor;transition:transform .3s ease,opacity .2s ease,width .3s ease}
+.burger i:nth-child(1){top:0}.burger i:nth-child(2){top:6.8px}.burger i:nth-child(3){top:13.6px;width:65%}
+.tocbtn[aria-expanded=true] .burger i:nth-child(1){transform:translateY(6.8px) rotate(45deg)}
+.tocbtn[aria-expanded=true] .burger i:nth-child(2){opacity:0;transform:scaleX(.2)}
+.tocbtn[aria-expanded=true] .burger i:nth-child(3){width:100%;transform:translateY(-6.8px) rotate(-45deg)}
+@media (prefers-reduced-motion:reduce){.burger i{transition:none}}
 .tocbtn[aria-expanded=true]{background:var(--magenta)}
 .mca-slot{flex:none;display:inline-flex}
 .mcbar .prog{height:4px;margin:0 -20px;background:#EEF0F7}
@@ -148,7 +154,7 @@ html,body{overflow-x:clip}
 section[id]{scroll-margin-top:8px}
 </style></head><body>
 <div class="mcbar top screenonly"><div class="bin">
-  <div class="bar"><span class="brand"><img class="mc" src="img/minder_logo.png" alt="MinderCare"><span class="sep s1"></span><img class="pl" src="img/partners.png" alt="UK Dementia Research Institute, Imperial College London, Imperial College Healthcare NHS Trust, LifeArc"><span class="sep s2"></span><img class="zl" src="img/zoiva_logo.png" alt="Zoiva"></span><button class="tocbtn" type="button" aria-expanded="false" aria-controls="toc"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></button><span class="mca-slot"></span></div>
+  <div class="bar"><span class="brand"><img class="mc" src="img/minder_logo.png" alt="MinderCare"><span class="sep s1"></span><img class="pl" src="img/partners.png" alt="UK Dementia Research Institute, Imperial College London, Imperial College Healthcare NHS Trust, LifeArc"><span class="sep s2"></span><img class="zl" src="img/zoiva_logo.png" alt="Zoiva"></span><button class="tocbtn" type="button" aria-expanded="false" aria-controls="toc"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span><span>Contents</span></button><span class="mca-slot"></span></div>
   <div class="prog" aria-hidden="true"><span></span></div>
   <div class="toc" id="toc" hidden role="navigation" aria-label="Contents" style="--c:2"><div class="in"><div class="cols"><div class="col"><div class="gh">On this page</div><ol class="plain"><li><a href="#what">What is it?</a></li><li><a href="#light">The light and the button</a></li><li><a href="#dos">Please do and please do not</a></li><li><a href="#fix">If something is not right</a></li><li><a href="#contact">Contact us</a></li></ol></div><div class="col"><div class="gh">In the full guide</div><ol class="plain"><li><a href="guide/#about">1&nbsp; About your radar</a></li><li><a href="guide/#living">2&nbsp; Living with your radar</a></li><li><a href="guide/#faq">3&nbsp; Your questions answered</a></li><li><a href="guide/#contact">Contact us</a></li></ol></div></div><div class="foot"><a href="guide/" class="ext">Open the full guide &#8594;</a></div></div></div>
 </div></div>
