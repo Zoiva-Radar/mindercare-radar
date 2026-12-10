@@ -152,6 +152,20 @@ html,body{overflow-x:clip}
 @media screen{header .logo{display:none}}
 @media screen and (min-width:1000px){.mcbar .bin{max-width:1180px;padding:0 34px}.mcbar .prog{margin:0 -34px}}
 section[id]{scroll-margin-top:8px}
+.clips{display:grid;grid-template-columns:1fr;gap:16px;margin:4px 0 6px}
+@media (min-width:640px){.clips{grid-template-columns:1fr 1fr}}
+.clip{margin:0;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px #E4E7F2}
+.clip .vbox{position:relative;background:#fff}
+.clip video{display:block;width:100%;height:auto;aspect-ratio:720/900;cursor:pointer;background:#fff}
+.clip figcaption{padding:10px 14px 12px;font-weight:800;color:var(--navy);font-size:17px;border-top:1px solid #E4E7F2;background:var(--panel)}
+.vbtn{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,45,107,.82);cursor:pointer;display:grid;place-items:center}
+.vbtn::before{content:'';width:0;height:0;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff;margin-left:4px}
+.vbtn.playing::before{width:14px;height:17px;border:0;margin:0;background:linear-gradient(90deg,#fff 0 5px,transparent 5px 9px,#fff 9px 14px)}
+.vbtn:hover{background:var(--magenta)}
+.cliphint{font-size:15px;color:#4A5670;text-align:center;margin-top:8px}
+@media print{.clips,.cliphint{display:none!important}}
+@media screen{.lights{display:none}}
+@media screen and (min-width:1000px){main>#light{grid-column:1/-1}main>#light .clips{grid-template-columns:repeat(4,1fr)}}
 </style></head><body>
 <div class="mcbar top screenonly"><div class="bin">
   <div class="bar"><span class="brand"><img class="mc" src="img/minder_logo.png" alt="MinderCare"><span class="sep s1"></span><img class="pl" src="img/partners.png" alt="UK Dementia Research Institute, Imperial College London, Imperial College Healthcare NHS Trust, LifeArc"><span class="sep s2"></span><img class="zl" src="img/zoiva_logo.png" alt="Zoiva"></span><button class="tocbtn" type="button" aria-expanded="false" aria-controls="toc"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span><span>Contents</span></button><span class="mca-slot"></span></div>
@@ -182,6 +196,7 @@ section[id]{scroll-margin-top:8px}
 
   <section class="card" id="light">
     <h2>The light and the button</h2>
+    <div class="clips screenonly"><figure class="clip" data-name="Tap: is it working?"><div class="vbox"><video muted loop playsinline preload="metadata" poster="clips/tap_working.jpg" aria-label="A finger taps the button on top. The light on the front shows three short green pulses: the radar is working."><source src="clips/tap_working.mp4" type="video/mp4"></video><button class="vbtn" type="button" aria-label="Play the clip: Tap: is it working?"></button></div><figcaption>Tap: is it working?</figcaption></figure><figure class="clip" data-name="Tap: is it paused?"><div class="vbox"><video muted loop playsinline preload="metadata" poster="clips/tap_paused.jpg" aria-label="A finger taps the button on top. The light on the front shows one long purple glow: the radar is paused."><source src="clips/tap_paused.mp4" type="video/mp4"></video><button class="vbtn" type="button" aria-label="Play the clip: Tap: is it paused?"></button></div><figcaption>Tap: is it paused?</figcaption></figure><figure class="clip" data-name="Hold for 3 seconds: pause"><div class="vbox"><video muted loop playsinline preload="metadata" poster="clips/hold_pause.jpg" aria-label="A finger presses and holds the button for 3 seconds. The light on the front grows purple. Let go: the radar is paused."><source src="clips/hold_pause.mp4" type="video/mp4"></video><button class="vbtn" type="button" aria-label="Play the clip: Hold for 3 seconds: pause"></button></div><figcaption>Hold for 3 seconds: pause</figcaption></figure><figure class="clip" data-name="Hold for 3 seconds: resume"><div class="vbox"><video muted loop playsinline preload="metadata" poster="clips/hold_resume.jpg" aria-label="A finger presses and holds the button for 3 seconds. The light on the front grows green. Let go: the radar is working again."><source src="clips/hold_resume.mp4" type="video/mp4"></video><button class="vbtn" type="button" aria-label="Play the clip: Hold for 3 seconds: resume"></button></div><figcaption>Hold for 3 seconds: resume</figcaption></figure></div><p class="cliphint screenonly">The clips play on their own. Tap a clip to pause it.</p>
     <div class="lights">
       <div class="light"><svg class="wv" viewBox="0 0 140 40"><path d="M4 34H136" stroke="#DADDF0" stroke-width="3"/><path d="M4 34H30C34 34 35 8 40 8S46 34 50 34H58C62 34 63 8 68 8S74 34 78 34H86C90 34 91 8 96 8S102 34 106 34H136" fill="none" stroke="#1FB866" stroke-width="6" stroke-linecap="round"/></svg><div><b>Three short green pulses</b>The radar is working.</div></div>
       <div class="light"><svg class="wv" viewBox="0 0 140 40"><path d="M4 34H136" stroke="#DADDF0" stroke-width="3"/><path d="M4 34H24C40 34 46 8 70 8S100 34 116 34H136" fill="none" stroke="#9B4DCA" stroke-width="6" stroke-linecap="round"/></svg><div><b>One long purple glow</b>The radar is paused.</div></div>
@@ -219,4 +234,5 @@ section[id]{scroll-margin-top:8px}
 <footer><span>More detail is in your MinderCare Radar User Guide<span class="screenonly">: <a href="guide/" style="color:inherit;font-weight:700">read it online</a></span>.</span><div class="logos"><img class="mcl screenonly" src="img/minder_logo.png" alt="MinderCare"><span class="lsep screenonly"></span><img class="pl" src="img/partners.png" alt="UK Dementia Research Institute, Imperial College London, Imperial College Healthcare NHS Trust, LifeArc"><span class="lsep screenonly"></span><img class="zl" src="img/zoiva_logo.png" alt="Zoiva"></div></footer>
 </div><script src="a11y.js" defer></script>
 <script src="nav.js" defer></script>
+<script src="clips.js" defer></script>
 </body></html>

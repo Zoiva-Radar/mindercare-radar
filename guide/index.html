@@ -159,7 +159,20 @@ html,body{overflow-x:clip}
 @media (min-width:900px){.toc .in{padding:24px 26px 16px}.toc .cols{grid-template-columns:repeat(var(--c,3),1fr);gap:28px}.toc .col+.col{border-top:0;padding-top:0;border-left:1px solid #E4E7F2;padding-left:22px}}
 @media (min-width:1100px){.mcbar .bin{padding:0 40px}.mcbar .prog{margin:0 -40px}.toc{left:40px;right:40px}}
 @media print{.mcbar,.mcn-top{display:none!important}}
-</style></head><body>
+
+.clips{display:grid;grid-template-columns:1fr;gap:16px;margin:4px 0 6px}
+@media (min-width:640px){.clips{grid-template-columns:1fr 1fr}}
+.clip{margin:0;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px #E4E7F2}
+.clip .vbox{position:relative;background:#fff}
+.clip video{display:block;width:100%;height:auto;aspect-ratio:720/900;cursor:pointer;background:#fff}
+.clip figcaption{padding:10px 14px 12px;font-weight:800;color:var(--navy);font-size:17px;border-top:1px solid #E4E7F2;background:var(--panel)}
+.vbtn{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,45,107,.82);cursor:pointer;display:grid;place-items:center}
+.vbtn::before{content:'';width:0;height:0;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff;margin-left:4px}
+.vbtn.playing::before{width:14px;height:17px;border:0;margin:0;background:linear-gradient(90deg,#fff 0 5px,transparent 5px 9px,#fff 9px 14px)}
+.vbtn:hover{background:var(--magenta)}
+.cliphint{font-size:15px;color:#4A5670;text-align:center;margin-top:8px}
+@media print{.clips,.cliphint{display:none!important}}
+@media (min-width:1100px){.clips{grid-template-columns:repeat(4,1fr)}}</style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs><radialGradient id="ledglow"><stop offset="0" stop-color="#FFB200" stop-opacity=".95"/><stop offset=".35" stop-color="#FFB200" stop-opacity=".5"/><stop offset="1" stop-color="#FFB200" stop-opacity="0"/></radialGradient>
 <symbol id="ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#EAF1FB" stroke="#6089CA" stroke-width="2"/></symbol>
 <symbol id="i-cam" viewBox="0 0 64 64"><use href="#ring"/><g fill="none" stroke="#1D2C6B" stroke-width="3" stroke-linejoin="round"><rect x="15" y="22" width="34" height="22" rx="4"/><path d="M24 22l3-5h10l3 5"/><circle cx="32" cy="33" r="6.5"/></g><path d="M14 50L50 14" stroke="#C32890" stroke-width="4.5" stroke-linecap="round"/></symbol>
@@ -310,20 +323,7 @@ html,body{overflow-x:clip}
     <div class="pic" style="position:relative"><img src="img/top.png" alt="The button on top of the radar"><svg viewBox="0 0 1030 1015" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%" fill="none"><circle cx="665" cy="303" r="62" stroke="#C32890" stroke-width="12"/></svg><span style="position:absolute;right:0;top:8%;background:var(--magenta);color:#fff;font-weight:700;font-size:15px;padding:4px 10px;border-radius:8px">Button</span></div>
   </div>
   <h3 style="margin-top:8px">What the light shows</h3>
-  <div class="card"><div style="display:flex;justify-content:space-around;gap:4mm">
-        <div style="text-align:center;flex:1;min-width:0">
-          <div style="position:relative;width:110px;margin:0 auto"><img src="img/hero.png" style="width:100%;display:block">
-            <div class="glow" style="left:calc(69.6% - 40px);top:calc(46.3% - 40px);width:80px;height:80px;background:radial-gradient(circle,rgba(47,224,122,.55) 0,rgba(47,224,122,.28) 24%,rgba(47,224,122,0) 66%)"></div></div>
-          <svg viewBox="0 0 140 40" style="width:170px;max-width:100%;display:block;margin:1.5mm auto 0"><path d="M4 34H136" stroke="#DADDF0" stroke-width="2"/><path d="M4 34H30C34 34 35 8 40 8S46 34 50 34H58C62 34 63 8 68 8S74 34 78 34H86C90 34 91 8 96 8S102 34 106 34H136" fill="none" stroke="#1FB866" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div style="margin-top:1.5mm"><b>Three short green pulses</b><br><span style="font-size:16px">The radar is <b>working</b>.</span></div>
-        </div>
-        <div style="text-align:center;flex:1;min-width:0">
-          <div style="position:relative;width:110px;margin:0 auto"><img src="img/hero.png" style="width:100%;display:block">
-            <div class="glow" style="left:calc(69.6% - 40px);top:calc(46.3% - 40px);width:80px;height:80px;background:radial-gradient(circle,rgba(155,77,202,.5) 0,rgba(155,77,202,.26) 24%,rgba(155,77,202,0) 66%)"></div></div>
-          <svg viewBox="0 0 140 40" style="width:170px;max-width:100%;display:block;margin:1.5mm auto 0"><path d="M4 34H136" stroke="#DADDF0" stroke-width="2"/><path d="M4 34H24C40 34 46 8 70 8S100 34 116 34H136" fill="none" stroke="#9B4DCA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div style="margin-top:1.5mm"><b>One long purple glow</b><br><span style="font-size:16px">The radar is <b>paused</b>.</span></div>
-        </div>
-      </div><p style="text-align:center;margin-top:10px;font-size:16px">You see this when you tap the button, or pause or resume the radar. Then the light goes off.</p></div>
+  <div class="clips "><figure class="clip" data-name="Tap: is it working?"><div class="vbox"><video muted loop playsinline preload="metadata" poster="../clips/tap_working.jpg" aria-label="A finger taps the button on top. The light on the front shows three short green pulses: the radar is working."><source src="../clips/tap_working.mp4" type="video/mp4"></video><button class="vbtn" type="button" aria-label="Play the clip: Tap: is it working?"></button></div><figcaption>Tap: is it working?</figcaption></figure><figure class="clip" data-name="Tap: is it paused?"><div class="vbox"><video muted loop playsinline preload="metadata" poster="../clips/tap_paused.jpg" aria-label="A finger taps the button on top. The light on the front shows one long purple glow: the radar is paused."><source src="../clips/tap_paused.mp4" type="video/mp4"></video><button class="vbtn" type="button" aria-label="Play the clip: Tap: is it paused?"></button></div><figcaption>Tap: is it paused?</figcaption></figure><figure class="clip" data-name="Hold for 3 seconds: pause"><div class="vbox"><video muted loop playsinline preload="metadata" poster="../clips/hold_pause.jpg" aria-label="A finger presses and holds the button for 3 seconds. The light on the front grows purple. Let go: the radar is paused."><source src="../clips/hold_pause.mp4" type="video/mp4"></video><button class="vbtn" type="button" aria-label="Play the clip: Hold for 3 seconds: pause"></button></div><figcaption>Hold for 3 seconds: pause</figcaption></figure><figure class="clip" data-name="Hold for 3 seconds: resume"><div class="vbox"><video muted loop playsinline preload="metadata" poster="../clips/hold_resume.jpg" aria-label="A finger presses and holds the button for 3 seconds. The light on the front grows green. Let go: the radar is working again."><source src="../clips/hold_resume.mp4" type="video/mp4"></video><button class="vbtn" type="button" aria-label="Play the clip: Hold for 3 seconds: resume"></button></div><figcaption>Hold for 3 seconds: resume</figcaption></figure></div><p class="cliphint ">The clips play on their own. Tap a clip to pause it.</p>
   <div class="grid2">
     <div class="card"><h3>If you forget</h3><p>If the radar is paused, it turns itself back on at 7&nbsp;am. To keep it off for longer, unplug it, and please let us know.</p></div>
     <div class="card"><h3>Other lights</h3><p>After a power cut, it shows orange for about a minute, then the light goes off. This is normal. For any other light, please call us.</p></div>
@@ -412,4 +412,5 @@ html,body{overflow-x:clip}
 </div></footer>
 <script src="../a11y.js" defer></script>
 <script src="../nav.js" defer></script>
+<script src="../clips.js" defer></script>
 </body></html>
