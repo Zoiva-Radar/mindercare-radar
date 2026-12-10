@@ -37,6 +37,8 @@
     '' +
     '' +
     'html.v-light .panel{background:#FAFBFE!important}' +
+    /* the cover picture has a thin navy edge that only blends in on navy: trim it on the light background */
+    'html.v-light .hero .art{overflow:hidden}html.v-light .hero .art img{transform:scale(1.03)}' +
     /* high contrast */
     'html.v-hc body{background:#fff!important;color:#000!important}' +
     'html.v-hc header,html.v-hc header.top,html.v-hc .hero,html.v-hc .sechead,html.v-hc .contact,html.v-hc .card.contact{background:#000!important;color:#fff!important}' +
