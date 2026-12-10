@@ -1,7 +1,7 @@
 /* MinderCare radar website: text size, colour view, line spacing, read aloud, print. Settings kept on this device. */
 (function () {
   var KEY = 'mcr-a11y', root = document.documentElement;
-  var S = { size: 0, view: 'std', space: 0 };
+  var S = { size: 0, view: 'std', space: 0, speak: 0 };
   try { var saved = JSON.parse(localStorage.getItem(KEY) || '{}'); for (var k in saved) S[k] = saved[k]; } catch (e) {}
   var SIZES = [1, 1.15, 1.3, 1.5];
   var css = '' +
@@ -54,12 +54,27 @@
     'html.v-hc .mcbar .prog span{background:#000!important}' +
     'html.v-hc .toc{background:#fff!important;border:2px solid #000}html.v-hc .mcbar .toc a{color:#000!important;text-decoration:none!important}html.v-hc .toc a.on{background:#FFE600!important}html.v-hc .mcbar .toc .n{background:#000!important;color:#fff!important}' +
     'html.v-hc .mcn-top{background:#000!important;border:2px solid #fff}html.v-hc .mcn-top,html.v-hc .mcn-top *{color:#fff!important;text-decoration:none!important}';
+  css += '.say{display:none}' +
+    'html.speak .say{display:inline-grid;place-items:center;vertical-align:middle;width:44px;height:44px;margin:-6px 0 -6px 10px;border-radius:50%;border:2px solid #C32890;background:#fff;cursor:pointer;padding:0;flex:none}' +
+    'html.speak .say::before{content:"";width:24px;height:24px;background:#C32890;-webkit-mask:url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/></svg>') + '") center/contain no-repeat;mask:url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/></svg>') + '") center/contain no-repeat}' +
+    'html.speak .say:hover{background:#FBEAF4}' +
+    'html.speak .say.playing{background:#C32890;animation:mca-pulse 1.4s ease-in-out infinite}html.speak .say.playing::before{width:14px;height:14px;background:#fff;-webkit-mask:none;mask:none;border-radius:2px}' +
+    '@keyframes mca-pulse{0%,100%{box-shadow:0 0 0 0 rgba(195,40,144,.45)}50%{box-shadow:0 0 0 8px rgba(195,40,144,0)}}' +
+    '@media (prefers-reduced-motion:reduce){html.speak .say.playing{animation:none}}' +
+    '.mca-reading{outline:3px solid #C32890;outline-offset:6px;border-radius:12px}' +
+    '.sechead .say,.contact .say{border-color:#fff}' +
+    'details.qa .ans .say{float:right;margin:0 0 6px 12px}' +
+    '.mca-note{font-size:14px;color:#4A5670;margin:6px 2px 0;line-height:1.35}' +
+    'html.v-hc .say{border-color:#000!important}html.v-hc .say::before{background:#000!important}html.v-hc .say.playing{background:#000!important}html.v-hc .say.playing::before{background:#fff!important}' +
+    '@media print{.say{display:none!important}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   function apply() {
     root.classList.remove('v-light', 'v-grey', 'v-hc');
     if (S.view !== 'std') root.classList.add('v-' + S.view);
     root.classList.toggle('sp', !!S.space);
+    root.classList.toggle('speak', !!S.speak);
+    if (!S.speak) stopReading();
     /* Bigger text: every font size on the pages is written as calc(Npx * var(--fs)), so only the text grows
        and the page reflows to the screen width: nothing goes off the side, on phones or monitors. */
     root.style.setProperty('--fs', String(SIZES[S.size]));
@@ -70,6 +85,34 @@
       b.setAttribute('aria-pressed', String(String(S[b.dataset.k]) === b.dataset.v));
     });
   }
+
+  /* read aloud: recorded natural voice, one section at a time */
+  var player = null, playingBtn = null;
+  function stopReading() {
+    if (player) { player.pause(); player.removeAttribute('src'); player.load(); }
+    if (playingBtn) {
+      playingBtn.classList.remove('playing');
+      playingBtn.setAttribute('aria-label', playingBtn.getAttribute('aria-label').replace(/^Stop reading:/, 'Listen to this section:'));
+      var tg = document.getElementById(playingBtn.dataset.target); if (tg) tg.classList.remove('mca-reading');
+    }
+    playingBtn = null;
+  }
+  function playSection(btn) {
+    if (playingBtn === btn) { stopReading(); return; }
+    stopReading();
+    player = player || new Audio();
+    player.onended = stopReading; player.onerror = stopReading;
+    player.src = btn.dataset.src;
+    var p = player.play(); if (p && p.catch) p.catch(stopReading);
+    playingBtn = btn; btn.classList.add('playing');
+    btn.setAttribute('aria-label', btn.getAttribute('aria-label').replace(/^Listen to this section:/, 'Stop reading:'));
+    var tg = document.getElementById(btn.dataset.target); if (tg) tg.classList.add('mca-reading');
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.say'); if (!b) return;
+    e.preventDefault(); e.stopPropagation(); playSection(b);
+  }, true);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && playingBtn) stopReading(); });
 
   var panel;
   function build() {
@@ -100,9 +143,12 @@
       '<div class="grp"><h4>Line spacing</h4><div class="mca-row">' +
       '<button class="mca-b" data-k="space" data-v="0">Normal</button>' +
       '<button class="mca-b" data-k="space" data-v="1">Wider</button></div></div>' +
+      '<div class="grp"><h4>Read aloud</h4><div class="mca-row">' +
+      '<button class="mca-b" data-k="speak" data-v="0">Off</button>' +
+      '<button class="mca-b" data-k="speak" data-v="1">On</button></div>' +
+      '<p class="mca-note">When it is on, a speaker button appears next to each section. Tap it to hear that section.</p></div>' +
       '<div class="grp" style="margin-bottom:6px"><h4>More</h4><div class="mca-row">' +
-      '<button class="mca-b" type="button" id="mca-read">Read aloud</button>' +
-      '<button class="mca-b" type="button" id="mca-print">Print</button></div>' +
+      '<button class="mca-b" type="button" id="mca-print" style="grid-column:1/-1">Print</button></div>' +
       '<button class="mca-b" type="button" id="mca-reset" style="width:100%;margin-top:8px;background:#fff">Reset to standard</button></div>';
     document.body.appendChild(panel);
     if (slot) slot.appendChild(fab); else document.body.appendChild(fab);
@@ -129,27 +175,8 @@
       b.addEventListener('click', function () { var v = b.dataset.v; S[b.dataset.k] = /^\d+$/.test(v) ? +v : v; apply(); });
     });
     panel.querySelector('#mca-print').addEventListener('click', function () { toggle(false); window.print(); });
-    panel.querySelector('#mca-reset').addEventListener('click', function () { S = { size: 0, view: 'std', space: 0 }; apply(); });
+    panel.querySelector('#mca-reset').addEventListener('click', function () { S = { size: 0, view: 'std', space: 0, speak: 0 }; apply(); });
 
-    var rb = panel.querySelector('#mca-read');
-    if (!('speechSynthesis' in window)) { rb.disabled = true; rb.textContent = 'Read aloud (not available)'; }
-    rb.addEventListener('click', function () {
-      var ss = window.speechSynthesis;
-      if (ss.speaking) { ss.cancel(); rb.textContent = 'Read aloud'; return; }
-      var src = document.querySelector('main') || document.body;
-      var clone = src.cloneNode(true);
-      clone.querySelectorAll('.mca-panel,.mca-fab,script,style,svg,.printonly,nav').forEach(function (n) { n.remove(); });
-      clone.querySelectorAll('details').forEach(function (d) { d.setAttribute('open', ''); });
-      var text = (clone.innerText || clone.textContent).replace(/\[[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
-      var parts = text.match(/[^.!?]+[.!?]*/g) || [text];
-      var voices = ss.getVoices(), v = voices.filter(function (x) { return /en-GB/i.test(x.lang); })[0];
-      parts.forEach(function (p, i) {
-        var u = new SpeechSynthesisUtterance(p.trim()); u.rate = 0.9; if (v) u.voice = v; u.lang = 'en-GB';
-        if (i === parts.length - 1) u.onend = function () { rb.textContent = 'Read aloud'; };
-        ss.speak(u);
-      });
-      rb.textContent = 'Stop reading';
-    });
     apply();
   }
   apply();
