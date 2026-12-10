@@ -153,7 +153,7 @@ html,body{overflow-x:clip}
 @media screen and (min-width:1000px){.mcbar .bin{max-width:1180px;padding:0 34px}.mcbar .prog{margin:0 -34px}}
 section[id]{scroll-margin-top:8px}
 body{overflow-wrap:anywhere}
-@media screen{footer{flex-wrap:wrap}footer .logos{flex-wrap:wrap;max-width:100%}footer .logos img{max-width:100%;height:auto}footer .logos .mcl{height:30px}footer .logos .zl{height:20px}footer .logos .pl{height:auto;width:min(430px,100%)}}
+@media screen{footer{flex-wrap:wrap}@media screen{footer{justify-content:center}}footer .logos{flex-wrap:wrap;max-width:100%}footer .logos img{max-width:100%;height:auto}footer .logos .mcl{height:30px}footer .logos .zl{height:20px}footer .logos .pl{height:auto;width:min(430px,100%)}}
 .clips{display:grid;grid-template-columns:1fr;gap:16px;margin:4px 0 6px}
 @media (min-width:640px){.clips{grid-template-columns:1fr 1fr}}
 .clip{margin:0;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px #E4E7F2}
@@ -167,7 +167,7 @@ body{overflow-wrap:anywhere}
 .cliphint{font-size:calc(15px*var(--fs,1));color:#4A5670;text-align:center;margin-top:8px}
 @media print{.clips,.cliphint{display:none!important}}
 @media screen{.lights{display:none}}
-@media screen and (min-width:1000px){main>#light{grid-column:1/-1}main>#light .clips{grid-template-columns:repeat(4,1fr)}}
+@media screen and (min-width:1000px){main>#light,main>#what{grid-column:1/-1}main>#what .facts{grid-template-columns:repeat(4,auto);justify-content:start;column-gap:34px}main>#light .clips{grid-template-columns:repeat(4,1fr)}}
 </style></head><body>
 <div class="mcbar top screenonly"><div class="bin">
   <div class="bar"><span class="brand"><img class="mc" src="img/minder_logo.png" alt="MinderCare"><span class="sep s1"></span><img class="pl" src="img/partners.png" alt="UK Dementia Research Institute, Imperial College London, Imperial College Healthcare NHS Trust, LifeArc"><span class="sep s2"></span><img class="zl" src="img/zoiva_logo.png" alt="Zoiva"></span><button class="tocbtn" type="button" aria-expanded="false" aria-controls="toc"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span><span>Contents</span></button><span class="mca-slot"></span></div>
@@ -184,7 +184,7 @@ body{overflow-wrap:anywhere}
 <main>
   <section class="card intro" id="what">
     <div>
-      <h2>What is it? </h2>
+      <h2>What is it? <button class="say" type="button" data-src="audio/summary/what.mp3?v=33c4735eec" data-target="what" data-key="summary/what" aria-label="Listen to this section: What is it?" title="Listen to this section"></button></h2>
       <p>A small device that senses movement in the room, from walking to breathing. It helps the MinderCare team notice changes in health over time, without you having to do anything.</p>
       <div class="facts">
         <div class="fact"><i>&#10005;</i>No camera</div>
@@ -197,7 +197,7 @@ body{overflow-wrap:anywhere}
   </section>
 
   <section class="card" id="light">
-    <h2>The light and the button </h2>
+    <h2>The light and the button <button class="say" type="button" data-src="audio/summary/light.mp3?v=a5ceb3005a" data-target="light" data-key="summary/light" aria-label="Listen to this section: The light and the button" title="Listen to this section"></button></h2>
     <div class="clips screenonly"><figure class="clip" data-name="Tap: is it working?"><div class="vbox"><video muted loop playsinline preload="metadata" poster="clips/tap_working.jpg" aria-label="A finger taps the button on top. The light on the front shows three short green pulses: the radar is working."><source src="clips/tap_working.mp4" type="video/mp4"></video><button class="vbtn" type="button" aria-label="Play the clip: Tap: is it working?"></button></div><figcaption>Tap: is it working?</figcaption></figure><figure class="clip" data-name="Tap: is it paused?"><div class="vbox"><video muted loop playsinline preload="metadata" poster="clips/tap_paused.jpg" aria-label="A finger taps the button on top. The light on the front shows one long purple glow: the radar is paused."><source src="clips/tap_paused.mp4" type="video/mp4"></video><button class="vbtn" type="button" aria-label="Play the clip: Tap: is it paused?"></button></div><figcaption>Tap: is it paused?</figcaption></figure><figure class="clip" data-name="Hold for 3 seconds: pause"><div class="vbox"><video muted loop playsinline preload="metadata" poster="clips/hold_pause.jpg" aria-label="A finger presses and holds the button for 3 seconds. The light on the front grows purple. Let go: the radar is paused."><source src="clips/hold_pause.mp4" type="video/mp4"></video><button class="vbtn" type="button" aria-label="Play the clip: Hold for 3 seconds: pause"></button></div><figcaption>Hold for 3 seconds: pause</figcaption></figure><figure class="clip" data-name="Hold for 3 seconds: resume"><div class="vbox"><video muted loop playsinline preload="metadata" poster="clips/hold_resume.jpg" aria-label="A finger presses and holds the button for 3 seconds. The light on the front grows green. Let go: the radar is working again."><source src="clips/hold_resume.mp4" type="video/mp4"></video><button class="vbtn" type="button" aria-label="Play the clip: Hold for 3 seconds: resume"></button></div><figcaption>Hold for 3 seconds: resume</figcaption></figure></div><p class="cliphint screenonly">The clips play on their own. Tap a clip to pause it.</p>
     <div class="lights">
       <div class="light"><svg class="wv" viewBox="0 0 140 40"><path d="M4 34H136" stroke="#DADDF0" stroke-width="3"/><path d="M4 34H30C34 34 35 8 40 8S46 34 50 34H58C62 34 63 8 68 8S74 34 78 34H86C90 34 91 8 96 8S102 34 106 34H136" fill="none" stroke="#1FB866" stroke-width="6" stroke-linecap="round"/></svg><div><b>Three short green pulses</b>The radar is working.</div></div>
@@ -207,12 +207,13 @@ body{overflow-wrap:anywhere}
   </section>
 
   <section class="cols" id="dos">
+    <style>.dosbar{display:none;grid-column:1/-1;align-items:center;gap:12px;font-weight:600;color:var(--navy)}html.speak .dosbar{display:flex}@media print{html.speak .dosbar{display:none}}</style><div class="dosbar"><button class="say" type="button" data-src="audio/summary/dos.mp3?v=cfcb3aa136" data-target="dos" data-key="summary/dos" aria-label="Listen to this section: Please do and please do not" title="Listen to this section"></button><span>Listen to both lists</span></div>
     <div class="card do"><h2>Please do</h2><ul><li>Leave it plugged in</li><li>Keep the front and side vents clear</li><li>Keep it dry</li><li>Tell visitors it is there</li></ul></div>
     <div class="card dont"><h2>Please do not</h2><ul><li>Cover it or put it on a bed or sofa</li><li>Move it without calling us</li><li>Open it</li><li>Use it outdoors</li></ul></div>
   </section>
 
   <section class="card tips" id="fix">
-    <h2>If something is not right </h2>
+    <h2>If something is not right <button class="say" type="button" data-src="audio/summary/fix.mp3?v=55dcfac9cf" data-target="fix" data-key="summary/fix" aria-label="Listen to this section: If something is not right" title="Listen to this section"></button></h2>
     <ul>
       <li><b>Paused?</b> Press and hold for 3 seconds until the light grows green.</li>
       <li><b>Power cut?</b> It starts again by itself. Orange for about a minute is normal.</li>
@@ -221,7 +222,7 @@ body{overflow-wrap:anywhere}
   </section>
 
   <section class="card contact" id="contact">
-    <h2>Contact us </h2>
+    <h2>Contact us <button class="say" type="button" data-src="audio/summary/contact.mp3?v=5314ddcc1d" data-target="contact" data-key="summary/contact" aria-label="Listen to this section: Contact us" title="Listen to this section"></button></h2>
     <div class="row">
       <div><b>MinderCare Monitoring Team</b><div class="big">020 3704 6565</div><div class="mail">imperial.mindercare@nhs.net</div></div>
       <div><b>MinderCare Radar Team</b><div class="mail" style="margin-top:4px">Radar&#8209;team@imperial.ac.uk</div></div>
@@ -233,8 +234,8 @@ body{overflow-wrap:anywhere}
   <a class="guidebtn screenonly" href="guide/">Read the full guide &#8594;</a>
 </main>
 
-<footer><span>More detail is in your MinderCare Radar User Guide<span class="screenonly">: <a href="guide/" style="color:inherit;font-weight:700">read it online</a></span>.</span><div class="logos"><img class="mcl screenonly" src="img/minder_logo.png" alt="MinderCare"><span class="lsep screenonly"></span><img class="pl" src="img/partners.png" alt="UK Dementia Research Institute, Imperial College London, Imperial College Healthcare NHS Trust, LifeArc"><span class="lsep screenonly"></span><img class="zl" src="img/zoiva_logo.png" alt="Zoiva"></div></footer>
-</div><script src="a11y.js?v=202612101219" defer></script>
-<script src="nav.js?v=202612101219" defer></script>
-<script src="clips.js?v=202612101219" defer></script>
+<footer><span class="printonly">More detail is in your MinderCare Radar User Guide.</span><div class="logos"><img class="mcl screenonly" src="img/minder_logo.png" alt="MinderCare"><span class="lsep screenonly"></span><img class="pl" src="img/partners.png" alt="UK Dementia Research Institute, Imperial College London, Imperial College Healthcare NHS Trust, LifeArc"><span class="lsep screenonly"></span><img class="zl" src="img/zoiva_logo.png" alt="Zoiva"></div></footer>
+</div><script src="a11y.js?v=202612101254" defer></script>
+<script src="nav.js?v=202612101254" defer></script>
+<script src="clips.js?v=202612101254" defer></script>
 </body></html>
