@@ -23,7 +23,7 @@
     '.mca-skip:focus{left:8px}' +
     ':focus-visible{outline:3px solid #C32890!important;outline-offset:3px}' +
     '@media (max-width:640px){html.big header.top .t{display:none}}' +
-    '@media print{.mca-fab,.mca-panel,.mca-skip,.mcbar,.mcn-top{display:none!important}}' +
+    '@media print{.mca-fab,.mca-panel,.mca-skip,.mcbar,.mcn-top{display:none!important}html{--fs:1!important}}' +
     '@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}' +
     /* greyscale */
     'html.v-grey body>*:not(.mca-panel):not(.mca-fab){filter:grayscale(1)}' +
@@ -60,15 +60,9 @@
     root.classList.remove('v-light', 'v-grey', 'v-hc');
     if (S.view !== 'std') root.classList.add('v-' + S.view);
     root.classList.toggle('sp', !!S.space);
-    var z = SIZES[S.size] === 1 ? '' : String(SIZES[S.size]);
-    if (document.body) Array.prototype.forEach.call(document.body.children, function (el) {
-      if (el.classList.contains('mca-fab') || el.classList.contains('mca-panel') || el.classList.contains('mcn-top') || el.tagName === 'SCRIPT') return;
-      el.style.zoom = z;
-    });
-    /* the top bar grows a little, but not so much that it covers the page on a phone */
-    document.querySelectorAll('.mcbar').forEach(function (b) {
-      if (b.parentElement === document.body) b.style.zoom = SIZES[S.size] === 1 ? '' : String(Math.min(SIZES[S.size], 1.15));
-    });
+    /* Bigger text: every font size on the pages is written as calc(Npx * var(--fs)), so only the text grows
+       and the page reflows to the screen width: nothing goes off the side, on phones or monitors. */
+    root.style.setProperty('--fs', String(SIZES[S.size]));
     root.classList.toggle('big', S.size >= 2);
     try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
     try { document.dispatchEvent(new CustomEvent('mca-change')); } catch (e) {}
