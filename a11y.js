@@ -37,6 +37,8 @@
     '' +
     '' +
     'html.v-light .panel{background:#FAFBFE!important}' +
+    /* lighter colours only: the cover picture has a thin navy edge that blends in on navy; show the trimmed copy instead */
+    'html.v-light .hero .art{background:#fff url(img/cover_art_light.jpg?v=2) center/cover no-repeat}html.v-light .hero .art img{opacity:0}' +
     /* high contrast */
     'html.v-hc body{background:#fff!important;color:#000!important}' +
     'html.v-hc header,html.v-hc header.top,html.v-hc .hero,html.v-hc .sechead,html.v-hc .contact,html.v-hc .card.contact{background:#000!important;color:#fff!important}' +
