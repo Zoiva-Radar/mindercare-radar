@@ -5,8 +5,11 @@
   try { var saved = JSON.parse(localStorage.getItem(KEY) || '{}'); for (var k in saved) S[k] = saved[k]; } catch (e) {}
   var SIZES = [1, 1.15, 1.3, 1.5];
   var css = '' +
-    '.mca-fab{position:fixed;right:16px;bottom:16px;z-index:1000;display:flex;align-items:center;gap:8px;background:#C32890;color:#fff;border:0;border-radius:999px;padding:12px 18px;font:700 17px Manrope,Arial,sans-serif;box-shadow:0 4px 16px rgba(0,45,107,.3);cursor:pointer}' +
+    '.mca-fab{flex:none;width:44px;height:44px;display:inline-grid;place-items:center;background:rgba(255,255,255,.12);color:#fff;border:1.5px solid #E895C0;border-radius:50%;padding:0;cursor:pointer}' +
+    '.mca-fab:hover{background:rgba(255,255,255,.22)}.mca-fab[aria-expanded=true]{background:#C32890;border-color:#C32890}' +
     '.mca-fab svg{width:24px;height:24px}' +
+    '.mca-fab.float{position:fixed;right:16px;bottom:16px;z-index:1000;width:52px;height:52px;background:#C32890;border:0;box-shadow:0 4px 16px rgba(0,45,107,.3)}' +
+    '.mca-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}' +
     '.mca-panel{position:fixed;right:16px;bottom:78px;z-index:1000;width:min(360px,calc(100vw - 32px));max-height:calc(100vh - 100px);overflow:auto;background:#fff;color:#0B2354;border-radius:18px;box-shadow:0 8px 32px rgba(0,45,107,.3);padding:18px;font:500 17px/1.4 Manrope,Arial,sans-serif;display:none}' +
     '.mca-panel.open{display:block}' +
     '.mca-panel h4{font:800 18px Manrope,Arial,sans-serif;color:#002D6B;margin:0 0 8px}' +
@@ -20,7 +23,7 @@
     '.mca-skip:focus{left:8px}' +
     ':focus-visible{outline:3px solid #C32890!important;outline-offset:3px}' +
     '@media (max-width:640px){html.big header.top .t{display:none}}' +
-    '@media print{.mca-fab,.mca-panel,.mca-skip{display:none!important}}' +
+    '@media print{.mca-fab,.mca-panel,.mca-skip,.mcbar,.mcn-top{display:none!important}}' +
     '@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}' +
     /* greyscale */
     'html.v-grey body>*:not(.mca-panel):not(.mca-fab){filter:grayscale(1)}' +
@@ -31,6 +34,8 @@
     'html.v-light header h1,html.v-light .hero h1,html.v-light .sechead h2,html.v-light .contact h2,html.v-light header .t,html.v-light header p,html.v-light .hero p,html.v-light .sechead p,html.v-light .contact a,html.v-light .contact .mail,html.v-light .contact .big{color:#002D6B!important}' +
     'html.v-light .pink,html.v-light header h1 span,html.v-light .sechead .n,html.v-light .contact .big span,html.v-light .contact b{color:#C32890!important}' +
     'html.v-light nav.chips a{background:#fff!important;color:#002D6B!important}html.v-light header.top a.sum{color:#002D6B!important;border-color:#C32890!important}' +
+    'html.v-light .mcbar{background:#EEF2FA!important;color:#002D6B!important;box-shadow:0 1px 0 #DADDF0}html.v-light .mcbar .t{color:#002D6B!important}' +
+    'html.v-light nav.chips a.on{background:#C32890!important;color:#fff!important}html.v-light .tocbtn,html.v-light .mca-fab{color:#002D6B!important;border-color:#C32890!important;background:#fff!important}html.v-light .mca-fab svg{stroke:#002D6B}' +
     'html.v-light .panel{background:#FAFBFE!important}' +
     /* high contrast */
     'html.v-hc body{background:#fff!important;color:#000!important}' +
@@ -42,7 +47,11 @@
     'html.v-hc .panel,html.v-hc main{background:#fff!important}' +
     'html.v-hc h2,html.v-hc h3,html.v-hc b,html.v-hc summary,html.v-hc .card *{color:#000!important}' +
     'html.v-hc a{color:#0000C8!important;text-decoration:underline!important}html.v-hc header a,html.v-hc .contact a,html.v-hc nav.chips a{color:#fff!important}' +
-    'html.v-hc nav.chips a{background:#000!important;border:2px solid #fff}html.v-hc .guidebtn{background:#000!important;color:#fff!important}';
+    'html.v-hc nav.chips a{background:#000!important;border:2px solid #fff}html.v-hc .guidebtn{background:#000!important;color:#fff!important}' +
+    'html.v-hc .mcbar{background:#000!important}html.v-hc .mcbar .t,html.v-hc .tocbtn{color:#fff!important}html.v-hc .tocbtn,html.v-hc .mca-fab{background:#000!important;border:2px solid #fff!important}' +
+    'html.v-hc nav.chips a.on{background:#FFE600!important;color:#000!important;border-color:#FFE600!important}' +
+    'html.v-hc .toc{background:#fff!important;border:2px solid #000}html.v-hc .toc a{color:#000!important}html.v-hc .toc a.on{background:#FFE600!important}' +
+    'html.v-hc .mcn-top{background:#000!important;border:2px solid #fff}html.v-hc .mcn-top,html.v-hc .mcn-top *{color:#fff!important;text-decoration:none!important}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   function apply() {
@@ -51,10 +60,16 @@
     root.classList.toggle('sp', !!S.space);
     var z = SIZES[S.size] === 1 ? '' : String(SIZES[S.size]);
     if (document.body) Array.prototype.forEach.call(document.body.children, function (el) {
-      if (!el.classList.contains('mca-fab') && !el.classList.contains('mca-panel') && el.tagName !== 'SCRIPT') el.style.zoom = z;
+      if (el.classList.contains('mca-fab') || el.classList.contains('mca-panel') || el.classList.contains('mcn-top') || el.tagName === 'SCRIPT') return;
+      el.style.zoom = z;
+    });
+    /* the top bar grows a little, but not so much that it covers the page on a phone */
+    document.querySelectorAll('.mcbar').forEach(function (b) {
+      if (b.parentElement === document.body) b.style.zoom = SIZES[S.size] === 1 ? '' : String(Math.min(SIZES[S.size], 1.15));
     });
     root.classList.toggle('big', S.size >= 2);
     try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+    try { document.dispatchEvent(new CustomEvent('mca-change')); } catch (e) {}
     if (panel) panel.querySelectorAll('[data-k]').forEach(function (b) {
       b.setAttribute('aria-pressed', String(String(S[b.dataset.k]) === b.dataset.v));
     });
@@ -68,8 +83,10 @@
     document.body.insertBefore(skip, document.body.firstChild);
 
     var fab = document.createElement('button');
-    fab.className = 'mca-fab'; fab.type = 'button'; fab.setAttribute('aria-expanded', 'false'); fab.setAttribute('aria-controls', 'mca-panel');
-    fab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 19L8 5l5 14M4.8 14h6.4"/><path d="M15 19l3.2-8 3.2 8M16 16.5h4.4"/></svg>Text and colours';
+    var slot = document.querySelector('.mca-slot');
+    fab.className = slot ? 'mca-fab' : 'mca-fab float'; fab.type = 'button'; fab.setAttribute('aria-expanded', 'false'); fab.setAttribute('aria-controls', 'mca-panel');
+    fab.title = 'Accessibility: text size and colours';
+    fab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="mca-sr">Accessibility: text size and colours</span>';
     panel = document.createElement('div');
     panel.className = 'mca-panel'; panel.id = 'mca-panel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Text size and colours');
     panel.innerHTML =
@@ -91,9 +108,23 @@
       '<button class="mca-b" type="button" id="mca-read">Read aloud</button>' +
       '<button class="mca-b" type="button" id="mca-print">Print</button></div>' +
       '<button class="mca-b" type="button" id="mca-reset" style="width:100%;margin-top:8px;background:#fff">Reset to standard</button></div>';
-    document.body.appendChild(panel); document.body.appendChild(fab);
+    document.body.appendChild(panel);
+    if (slot) slot.appendChild(fab); else document.body.appendChild(fab);
 
-    function toggle(o) { panel.classList.toggle('open', o); fab.setAttribute('aria-expanded', String(o)); }
+    function place() {
+      if (!slot) return;
+      var r = fab.getBoundingClientRect();
+      panel.style.top = Math.round(r.bottom + 10) + 'px'; panel.style.bottom = 'auto';
+      panel.style.right = Math.max(8, Math.round(window.innerWidth - r.right)) + 'px';
+      panel.style.maxHeight = 'calc(100vh - ' + Math.round(r.bottom + 24) + 'px)';
+    }
+    function toggle(o) {
+      if (o) place();
+      panel.classList.toggle('open', o); fab.setAttribute('aria-expanded', String(o));
+      if (o) { var f = panel.querySelector('.mca-b[aria-pressed=true]') || panel.querySelector('.mca-b'); if (f) f.focus({ preventScroll: true }); }
+    }
+    window.addEventListener('resize', function () { if (panel.classList.contains('open')) place(); });
+    document.addEventListener('click', function (e) { if (panel.classList.contains('open') && !panel.contains(e.target) && !fab.contains(e.target)) toggle(false); });
     fab.addEventListener('click', function () { toggle(!panel.classList.contains('open')); });
     panel.querySelector('.mca-x').addEventListener('click', function () { toggle(false); fab.focus(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle(false); });

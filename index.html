@@ -60,7 +60,7 @@ footer img{height:30px}
 .guidebtn{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px 0 4px;padding:16px 18px;border-radius:14px;background:#C32890;color:#fff;font-weight:700;font-size:18px;text-decoration:none}
 .guidebtn:active{opacity:.85}
 @media screen and (min-width:1000px){body{font-size:18px}.wrap{max-width:1180px}header{padding:30px 34px}header h1{font-size:40px}header p{font-size:18px}main{grid-template-columns:1fr 1fr;align-items:start;padding:24px 34px 10px;gap:20px}main>.contact,main>.guidebtn{grid-column:1/-1}main>.cols{grid-template-columns:1fr 1fr}.intro{grid-template-columns:1fr 200px}footer{padding:10px 34px 24px}}
-html,body{overflow-x:hidden}
+html,body{overflow-x:clip}
 @media screen{body{padding-bottom:80px}}
 img{max-width:100%}
 @media (max-width:640px){
@@ -94,7 +94,60 @@ img{max-width:100%}
   .printonly{display:flex;font-size:12pt}
   footer{padding:3mm 12mm 5mm;font-size:9.5pt} .logos{gap:4mm} .logos .pl{height:auto;width:84mm} .logos .zl{height:3.9mm;width:auto}
 }
-</style></head><body><div class="wrap">
+html,body{overflow-x:clip}
+.mcbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 2px 12px rgba(0,45,107,.28)}
+.mcbar .bin{max-width:820px;margin:0 auto;padding:0 20px;position:relative}
+.mcbar .bar{display:flex;align-items:center;gap:10px;padding:8px 0}
+.mcbar .logo{background:#fff;border-radius:8px;padding:4px 8px;flex:none;display:block}
+.mcbar .logo img{height:28px;width:auto;display:block}
+.mcbar .t{flex:1;min-width:0;font-weight:600;font-size:15px;line-height:1.25;color:#C9D3E8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tocbtn{flex:none;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 12px;border-radius:999px;border:1.5px solid var(--pink);background:rgba(255,255,255,.12);color:#fff;font:700 16px Manrope,Arial,sans-serif;cursor:pointer}
+.tocbtn:hover{background:rgba(255,255,255,.22)}
+.tocbtn svg{width:22px;height:22px;flex:none}
+.tocbtn[aria-expanded=true]{background:var(--magenta);border-color:var(--magenta)}
+.mca-slot{flex:none;display:inline-flex}
+nav.chips{display:flex;gap:8px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+nav.chips::-webkit-scrollbar{display:none}
+nav.chips a{flex:none;color:#fff;text-decoration:none;font-weight:600;font-size:15px;line-height:1.2;background:rgba(255,255,255,.12);border-radius:999px;padding:9px 14px;border:1.5px solid transparent}
+nav.chips a:hover{background:rgba(255,255,255,.22)}
+nav.chips a.on{background:var(--magenta);color:#fff}
+nav.chips a.go{border-color:var(--pink);background:transparent}
+nav.chips a:last-child{margin-right:24px}
+.mcbar .prog{height:4px;margin:0 -20px;background:rgba(255,255,255,.14)}
+.mcbar .prog span{display:block;height:100%;width:0;background:var(--pink)}
+.toc{position:absolute;left:8px;right:8px;top:100%;margin-top:6px;background:#fff;color:var(--ink);border-radius:18px;box-shadow:0 14px 40px rgba(0,45,107,.35);max-height:calc(100vh - 150px);overflow:auto;overscroll-behavior:contain}
+.toc[hidden]{display:none}
+.toc .in{padding:14px 14px 16px}
+.toc .grp+.grp{margin-top:8px;border-top:1px solid #E4E7F2;padding-top:8px}
+.toc .gh{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:#4A5670;margin:6px 12px 4px;font-weight:800}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li{margin:0;padding:0;font-size:inherit}
+.toc li::before{display:none}
+.toc a{display:flex;gap:12px;align-items:center;padding:9px 12px;border-radius:12px;color:var(--navy);text-decoration:none;font-weight:700;font-size:18px;line-height:1.25;min-height:48px}
+.toc a:hover{background:var(--panel)}
+.toc a.on{background:var(--panel);box-shadow:inset 4px 0 0 var(--magenta)}
+.toc .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:800}
+.toc .sub a{padding-left:54px;font-weight:600;font-size:17px;min-height:44px}
+.toc a.ext{color:var(--magenta)}
+.mcn-top{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:58px;height:58px;border-radius:50%;background:var(--navy);color:#fff;text-decoration:none;font:700 12px/1 Manrope,Arial,sans-serif;box-shadow:0 4px 16px rgba(0,45,107,.35);opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .2s,transform .2s}
+.mcn-top.show{opacity:1;pointer-events:auto;transform:none}
+.mcn-top svg{width:22px;height:22px;margin-bottom:2px}
+@media (prefers-reduced-motion:reduce){.mcn-top{transition:none}}
+@media (max-width:640px){.mcbar .t,.mcbar .hidesm{display:none}.mcbar .bar{gap:8px}.mcbar .bar .sp{flex:1}.mcbar .bin{padding:0 12px}.mcbar .prog{margin:0 -12px}.toc{left:0;right:0}}
+@media (min-width:900px){.toc .in{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 18px;padding:18px}.toc .grp+.grp{margin-top:0;border-top:0;padding-top:0}.toc .grp.wide{grid-column:1/-1}}
+@media (min-width:1100px){.mcbar .bin{max-width:1200px;padding:0 40px}.mcbar .prog{margin:0 -40px}.toc .in{grid-template-columns:repeat(3,1fr)}}
+@media print{.mcbar,.mcn-top{display:none!important}}
+.mcbar .bin{max-width:760px;padding:0 18px}.mcbar .prog{margin:0 -18px}
+@media screen and (min-width:1000px){.mcbar .bin{max-width:1180px;padding:0 34px}.mcbar .prog{margin:0 -34px}}
+section[id]{scroll-margin-top:8px}
+</style></head><body>
+<div class="mcbar top screenonly"><div class="bin">
+  <div class="bar"><span class="t">Your MinderCare radar at a glance</span><span class="sp"></span><button class="tocbtn" type="button" aria-expanded="false" aria-controls="toc"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></button><span class="mca-slot"></span></div>
+  <nav class="chips" aria-label="Sections"><a href="#what">What is it?</a><a href="#light">Light and button</a><a href="#dos">Do and do not</a><a href="#fix">If something is not right</a><a href="#contact">Contact us</a><a href="guide/" class="go">Full guide &#8594;</a></nav>
+  <div class="prog" aria-hidden="true"><span></span></div>
+  <div class="toc" id="toc" hidden role="navigation" aria-label="Contents"><div class="in"><div class="grp"><div class="gh">On this page</div><ol><li><a href="#what"><span class="n">1</span>What is it?</a></li><li><a href="#light"><span class="n">2</span>The light and the button</a></li><li><a href="#dos"><span class="n">3</span>Please do and please do not</a></li><li><a href="#fix"><span class="n">4</span>If something is not right</a></li><li><a href="#contact"><span class="n">5</span>Contact us</a></li></ol></div><div class="grp"><div class="gh">In the full guide</div><ol><li><a href="guide/#welcome">Welcome</a></li><li><a href="guide/#about">About your radar</a></li><li><a href="guide/#safe">Is the radar safe?</a></li><li><a href="guide/#living">Living with your radar</a></li><li><a href="guide/#button">The button and the light</a></li><li><a href="guide/#tips">Simple tips</a></li><li><a href="guide/#faq">Your questions answered</a></li><li><a href="guide/" class="ext">Open the full guide &#8594;</a></li></ol></div></div></div>
+</div></div>
+<div class="wrap">
 
 <header>
   <div class="t"><h1>Your <span>MinderCare</span> radar at a glance</h1><p>Once it is set up, you do not need to do anything. Just leave it plugged in.</p></div>
@@ -102,7 +155,7 @@ img{max-width:100%}
 </header>
 
 <main>
-  <section class="card intro">
+  <section class="card intro" id="what">
     <div>
       <h2>What is it?</h2>
       <p>A small device that senses movement in the room, from walking to breathing. It helps the MinderCare team notice changes in health over time, without you having to do anything.</p>
@@ -116,7 +169,7 @@ img{max-width:100%}
     <img src="img/hero.png" alt="The MinderCare radar on its table stand">
   </section>
 
-  <section class="card">
+  <section class="card" id="light">
     <h2>The light and the button</h2>
     <div class="lights">
       <div class="light"><svg class="wv" viewBox="0 0 140 40"><path d="M4 34H136" stroke="#DADDF0" stroke-width="3"/><path d="M4 34H30C34 34 35 8 40 8S46 34 50 34H58C62 34 63 8 68 8S74 34 78 34H86C90 34 91 8 96 8S102 34 106 34H136" fill="none" stroke="#1FB866" stroke-width="6" stroke-linecap="round"/></svg><div><b>Three short green pulses</b>The radar is working.</div></div>
@@ -125,12 +178,12 @@ img{max-width:100%}
     <p class="btnline"><b>Tap</b> the button on top to check. <b>Press and hold for 3 seconds</b> to pause or resume. The rest of the time the light is off. If you forget, it turns itself back on at 7&nbsp;am.</p>
   </section>
 
-  <section class="cols">
+  <section class="cols" id="dos">
     <div class="card do"><h2>Please do</h2><ul><li>Leave it plugged in</li><li>Keep the front and side vents clear</li><li>Keep it dry</li><li>Tell visitors it is there</li></ul></div>
     <div class="card dont"><h2>Please do not</h2><ul><li>Cover it or put it on a bed or sofa</li><li>Move it without calling us</li><li>Open it</li><li>Use it outdoors</li></ul></div>
   </section>
 
-  <section class="card tips">
+  <section class="card tips" id="fix">
     <h2>If something is not right</h2>
     <ul>
       <li><b>Paused?</b> Press and hold for 3 seconds until the light grows green.</li>
@@ -139,7 +192,7 @@ img{max-width:100%}
     </ul>
   </section>
 
-  <section class="card contact">
+  <section class="card contact" id="contact">
     <h2>Contact us</h2>
     <div class="row">
       <div><b>MinderCare Monitoring Team</b><div class="big">020 3704 6565</div><div class="mail">imperial.mindercare@nhs.net</div></div>
@@ -154,4 +207,5 @@ img{max-width:100%}
 
 <footer><span>More detail is in your MinderCare Radar User Guide<span class="screenonly">: <a href="guide/" style="color:inherit;font-weight:700">read it online</a></span>.</span><div class="logos"><img class="mcl screenonly" src="img/minder_logo.png" alt="MinderCare"><span class="lsep screenonly"></span><img class="pl" src="img/partners.png" alt="UK Dementia Research Institute, Imperial College London, Imperial College Healthcare NHS Trust, LifeArc"><span class="lsep screenonly"></span><img class="zl" src="img/zoiva_logo.png" alt="Zoiva"></div></footer>
 </div><script src="a11y.js" defer></script>
+<script src="nav.js" defer></script>
 </body></html>
